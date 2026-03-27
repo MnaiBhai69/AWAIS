@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Awais — Digital Marketer & SEO Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --glass: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.15);
+    --glass-hover: rgba(255,255,255,0.12);
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --bg: #050d1a;
+    --bg2: #0a1628;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1.5px solid rgba(0,212,255,0.4);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* BG canvas */
+  #bg-canvas {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+  }
+  .glass:hover {
+    background: var(--glass-hover);
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* 3D tilt card */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease;
+    will-change: transform;
+  }
+
+  /* Typography */
+  h1, h2, h3, .display { font-family: 'Syne', sans-serif; }
+  .clash { font-family: 'Clash Display', sans-serif; }
+
+  /* Gradient text */
+  .grad-text {
+    background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grad-text-2 {
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effects */
+  .glow-blue { box-shadow: 0 0 30px rgba(0,212,255,0.2), 0 0 60px rgba(0,212,255,0.05); }
+  .glow-purple { box-shadow: 0 0 30px rgba(124,58,237,0.25), 0 0 60px rgba(124,58,237,0.05); }
+  .text-glow { text-shadow: 0 0 20px rgba(0,212,255,0.5); }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 0;
+    background: rgba(5,13,26,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+  nav.scrolled { background: rgba(5,13,26,0.95); }
+
+  .nav-link {
+    position: relative; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 14px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s;
+    letter-spacing: 0.02em;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Hero section */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(1.3); }
+  }
+
+  /* Profile image with 3d ring */
+  .profile-wrap {
+    position: relative; width: 300px; height: 300px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .profile-ring {
+    position: absolute; inset: -15px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background: linear-gradient(135deg, #00d4ff, #7c3aed, #f59e0b, #00d4ff) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .profile-ring-2 {
+    position: absolute; inset: -30px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,212,255,0.15);
+    animation: spin 12s linear infinite reverse;
+  }
+  .profile-img {
+    width: 280px; height: 280px;
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 60px rgba(0,212,255,0.2), inset 0 0 30px rgba(0,0,0,0.5);
+    position: relative; z-index: 2;
+  }
+  .profile-orb {
+    position: absolute; width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.4), transparent);
+    filter: blur(20px);
+    animation: orbit 5s linear infinite;
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(160px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(160px) rotate(-360deg); }
+  }
+
+  /* Skills tags */
+  .skill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 100px; font-size: 13px;
+    font-weight: 500; border: 1px solid;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .skill-tag:hover { transform: scale(1.05); }
+  .skill-tag.blue  { color: #00d4ff; border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.08); }
+  .skill-tag.purple{ color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.08); }
+  .skill-tag.amber { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
+  .skill-tag.green { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
+  .skill-tag.pink  { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.08); }
+
+  /* Experience timeline */
+  .timeline-line {
+    position: absolute; left: 24px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent), var(--accent2), transparent);
+  }
+  .timeline-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 10px var(--accent);
+    flex-shrink: 0;
+    position: relative; z-index: 2;
+  }
+
+  /* Stat number */
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    line-height: 1;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 600; margin-bottom: 8px;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.23,1,0.32,1);
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 3px; border-radius: 100px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0; transition: width 1.5s cubic-bezier(0.23,1,0.32,1);
+    box-shadow: 0 0 10px rgba(0,212,255,0.5);
+  }
+
+  /* CTA button */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px; border-radius: 100px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 600; font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0,212,255,0.25);
+    position: relative; overflow: hidden;
+    cursor: pointer; border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,212,255,0.35); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 30px; border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #fff; font-weight: 500; font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; background: transparent;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0,212,255,0.1);
+  }
+
+  /* Contact form */
+  .form-input {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 14px 18px;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+  .form-input::placeholder { color: var(--text-muted); }
+
+  /* 3d float anim */
+  @keyframes float3d {
+    0%,100% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-12px) rotateX(3deg); }
+  }
+  .float { animation: float3d 5s ease-in-out infinite; }
+
+  /* Marquee */
+  .marquee-wrap { overflow: hidden; position: relative; }
+  .marquee-track {
+    display: flex; gap: 40px;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Footer */
+  footer { border-top: 1px solid rgba(255,255,255,0.06); }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  @media(max-width:768px) {
+    #mobile-menu.open { display: block; }
+    .profile-wrap { width: 220px; height: 220px; }
+    .profile-img { width: 200px; height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Animated BG Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-3">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;">MA</div>
+      <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;">Awais</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="tel:+923096554308" class="hidden md:flex btn-primary" style="padding:10px 22px;font-size:13px;">
+      <span>📞</span><span>Hire Me</span>
+    </a>
+    <button id="menu-btn" class="md:hidden p-2" style="background:none;border:none;color:#fff;cursor:pointer;">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="px-6 pb-4 pt-2" style="background:rgba(5,13,26,0.98);">
+    <a href="#about" class="block py-3 nav-link">About</a>
+    <a href="#experience" class="block py-3 nav-link">Experience</a>
+    <a href="#skills" class="block py-3 nav-link">Skills</a>
+    <a href="#contact" class="block py-3 nav-link">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="max-w-7xl mx-auto px-6 w-full z-10 relative">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left -->
+      <div>
+        <div class="hero-badge">
+          <div class="dot"></div>
+          Available for Freelance Projects
+        </div>
+        <h1 style="font-size:clamp(2.8rem,5vw,4.5rem);font-weight:800;line-height:1.05;margin-bottom:20px;">
+          Muhammad<br/>
+          <span class="grad-text">Awais</span>
+        </h1>
+        <p style="font-size:1.25rem;font-weight:600;color:var(--text-muted);margin-bottom:16px;font-family:'Syne',sans-serif;">
+          Digital Marketer & SEO Expert
+        </p>
+        <p style="font-size:15px;color:var(--text-muted);max-width:480px;line-height:1.8;margin-bottom:32px;">
+          Results-driven digital marketing specialist with hands-on expertise in SEO, social media campaigns, and data-driven strategies that boost online visibility and drive measurable business growth.
+        </p>
+        <div class="flex flex-wrap gap-4 mb-10">
+          <a href="#contact" class="btn-primary"><span>🚀</span><span>Let's Work Together</span></a>
+          <a href="#experience" class="btn-outline">View My Work</a>
+        </div>
+        <!-- Quick stats -->
+        <div class="flex gap-8">
+          <div>
+            <div class="stat-num grad-text-2">1+</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Years Exp.</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
+          <div>
+            <div class="stat-num grad-text-2">10+</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Clients</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
+          <div>
+            <div class="stat-num grad-text-2">98%</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right - Profile -->
+      <div class="flex justify-center">
+        <div class="profile-wrap float" id="profile3d">
+          <div class="profile-ring"></div>
+          <div class="profile-ring-2"></div>
+          <div class="profile-orb"></div>
+          <img src="Img.jpeg" 
+               onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNDAiIGN5PSIxNDAiIHI9IjE0MCIgZmlsbD0iIzBhMTYyOCIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjExNSIgcj0iNTAiIGZpbGw9IiMxZTI5M2IiLz48ZWxsaXBzZSBjeD0iMTQwIiBjeT0iMjMwIiByeD0iNzUiIHJ5PSI1MCIgZmlsbD0iIzFlMjkzYiIvPjx0ZXh0IHg9IjE0MCIgeT0iMjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDBkNGZmIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+TUFBV0FJUzwvdGV4dD48L3N2Zz4='"
+               alt="Muhammad Awais" class="profile-img tilt-card"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE SKILLS STRIP -->
+<div class="marquee-wrap py-5 reveal" style="border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);position:relative;z-index:1;">
+  <div class="marquee-track" id="marquee">
+    <span class="skill-tag blue">SEO Optimization</span>
+    <span class="skill-tag purple">Facebook Ads</span>
+    <span class="skill-tag amber">Instagram Ads</span>
+    <span class="skill-tag green">Backlink Building</span>
+    <span class="skill-tag pink">Content Writing</span>
+    <span class="skill-tag blue">Keyword Research</span>
+    <span class="skill-tag purple">Google Analytics</span>
+    <span class="skill-tag amber">Canva Design</span>
+    <span class="skill-tag green">Technical SEO</span>
+    <span class="skill-tag pink">Social Media Marketing</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-tag blue">SEO Optimization</span>
+    <span class="skill-tag purple">Facebook Ads</span>
+    <span class="skill-tag amber">Instagram Ads</span>
+    <span class="skill-tag green">Backlink Building</span>
+    <span class="skill-tag pink">Content Writing</span>
+    <span class="skill-tag blue">Keyword Research</span>
+    <span class="skill-tag purple">Google Analytics</span>
+    <span class="skill-tag amber">Canva Design</span>
+    <span class="skill-tag green">Technical SEO</span>
+    <span class="skill-tag pink">Social Media Marketing</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 relative z-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <div class="reveal">
+        <p class="section-label">Who I Am</p>
+        <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:800;margin-bottom:20px;line-height:1.1;">
+          Turning Digital Presence Into <span class="grad-text">Real Results</span>
+        </h2>
+        <p style="color:var(--text-muted);line-height:1.9;margin-bottom:20px;font-size:15px;">
+          I'm a passionate Digital Marketer based in Shahkot, Punjab, Pakistan. With deep expertise in both technical and creative aspects of digital marketing, I help businesses grow their online footprint and achieve measurable outcomes.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.9;font-size:15px;margin-bottom:32px;">
+          From on-page SEO and backlink strategies to social media advertising and content creation — I bring a full-stack digital marketing approach that drives organic traffic, leads, and revenue.
+        </p>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3 glass" style="padding:12px 16px;border-radius:12px;">
+            <span style="font-size:20px;">📍</span>
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);">Location</div>
+              <div style="font-size:14px;font-weight:500;">Shahkot, Punjab, Pakistan</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 glass" style="padding:12px 16px;border-radius:12px;">
+            <span style="font-size:20px;">📧</span>
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);">Email</div>
+              <div style="font-size:14px;font-weight:500;">awaismianawais@gmail.com</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 glass" style="padding:12px 16px;border-radius:12px;">
+            <span style="font-size:20px;">📱</span>
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);">Phone</div>
+              <div style="font-size:14px;font-weight:500;">+92 309 6554308</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Skills progress -->
+      <div class="reveal" style="transition-delay:0.2s;">
+        <p class="section-label">Expertise Level</p>
+        <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:28px;">Core Competencies</h3>
+        <div class="flex flex-col gap-6">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">SEO (On-Page & Off-Page)</span>
+              <span style="font-size:13px;color:var(--accent);">92%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="92%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">Social Media Marketing</span>
+              <span style="font-size:13px;color:var(--accent);">88%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">Backlink Outreach</span>
+              <span style="font-size:13px;color:var(--accent);">90%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">Facebook & Instagram Ads</span>
+              <span style="font-size:13px;color:var(--accent);">85%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">Content Writing & Blogging</span>
+              <span style="font-size:13px;color:var(--accent);">80%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span style="font-size:14px;font-weight:500;">Graphic Design (Canva)</span>
+              <span style="font-size:13px;color:var(--accent);">78%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="78%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-24 relative z-10" style="background:rgba(10,22,40,0.5);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label">Career Path</p>
+      <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.1;">
+        Work <span class="grad-text">Experience</span>
+      </h2>
+    </div>
+    <div class="relative" style="padding-left:60px;">
+      <div class="timeline-line"></div>
+
+      <!-- Job 1 -->
+      <div class="reveal mb-10" style="position:relative;">
+        <div class="timeline-dot" style="position:absolute;left:-48px;top:20px;"></div>
+        <div class="glass tilt-card" style="padding:28px 32px;">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <h3 style="font-size:1.15rem;font-weight:700;">Digital Marketing & SEO / Backlink Creation</h3>
+                <span style="background:rgba(0,212,255,0.15);color:var(--accent);border:1px solid rgba(0,212,255,0.3);border-radius:100px;padding:2px 12px;font-size:11px;font-weight:600;">CURRENT</span>
+              </div>
+              <p style="color:var(--accent);font-size:14px;font-weight:500;">Marsit · Faisalabad, Pakistan</p>
+            </div>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:4px 12px;font-size:12px;color:var(--text-muted);white-space:nowrap;">Oct 2025 – Present</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent);flex-shrink:0;margin-top:2px;">▸</span>Managing full SEO campaigns including on-page, off-page, and technical optimization</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent);flex-shrink:0;margin-top:2px;">▸</span>Running and optimizing social media marketing campaigns (Facebook, Instagram)</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent);flex-shrink:0;margin-top:2px;">▸</span>Conducting keyword research and preparing monthly SEO performance reports</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent);flex-shrink:0;margin-top:2px;">▸</span>Creating and managing Instagram Ads & Facebook Ads for multiple clients</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent);flex-shrink:0;margin-top:2px;">▸</span>Achieved measurable growth in organic traffic and improved clients' search rankings</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="reveal mb-10" style="position:relative;transition-delay:0.15s;">
+        <div class="timeline-dot" style="position:absolute;left:-48px;top:20px;background:var(--accent2);box-shadow:0 0 10px var(--accent2);"></div>
+        <div class="glass tilt-card" style="padding:28px 32px;">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:2px;">Backlink Outreach Specialist</h3>
+              <p style="color:#a78bfa;font-size:14px;font-weight:500;">203 Media Group · Faisalabad, Pakistan</p>
+            </div>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:4px 12px;font-size:12px;color:var(--text-muted);white-space:nowrap;">May 2025 – Jul 2025</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:#a78bfa;flex-shrink:0;margin-top:2px;">▸</span>Focused on off-page SEO with primary responsibility for backlink building campaigns</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:#a78bfa;flex-shrink:0;margin-top:2px;">▸</span>Executed manual link submissions and created profiles on relevant platforms</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:#a78bfa;flex-shrink:0;margin-top:2px;">▸</span>Researched and identified high-authority websites for link outreach</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:#a78bfa;flex-shrink:0;margin-top:2px;">▸</span>Compiled and maintained detailed backlink reports for the SEO team</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Job 3 -->
+      <div class="reveal" style="position:relative;transition-delay:0.3s;">
+        <div class="timeline-dot" style="position:absolute;left:-48px;top:20px;background:var(--accent3);box-shadow:0 0 10px var(--accent3);"></div>
+        <div class="glass tilt-card" style="padding:28px 32px;">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:2px;">Digital Marketer & SEO Intern</h3>
+              <p style="color:var(--accent3);font-size:14px;font-weight:500;">Career Institute · Faisalabad, Pakistan</p>
+            </div>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:4px 12px;font-size:12px;color:var(--text-muted);white-space:nowrap;">Feb 2025 – Apr 2025</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent3);flex-shrink:0;margin-top:2px;">▸</span>Gained hands-on experience in both on-page and off-page SEO techniques</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent3);flex-shrink:0;margin-top:2px;">▸</span>Conducted keyword research and optimized content for better search visibility</li>
+            <li style="display:flex;gap:10px;font-size:14px;color:var(--text-muted);line-height:1.6;"><span style="color:var(--accent3);flex-shrink:0;margin-top:2px;">▸</span>Assisted in setting up and monitoring social media marketing campaigns</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS GRID -->
+<section id="skills" class="py-24 relative z-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label">What I Do</p>
+      <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.1;">
+        Skills & <span class="grad-text">Services</span>
+      </h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass tilt-card reveal glow-blue" style="padding:32px;transition-delay:0s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🔍</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">SEO Optimization</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">Complete on-page, off-page, and technical SEO strategies to rank higher on Google and drive organic traffic.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">On-Page</span>
+          <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">Off-Page</span>
+          <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">Technical</span>
+        </div>
+      </div>
+      <div class="glass tilt-card reveal glow-purple" style="padding:32px;transition-delay:0.1s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">📱</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Social Media Marketing</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">Strategic campaigns across Facebook and Instagram to grow brand awareness and community engagement.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag purple" style="font-size:11px;padding:4px 10px;">Facebook</span>
+          <span class="skill-tag purple" style="font-size:11px;padding:4px 10px;">Instagram</span>
+        </div>
+      </div>
+      <div class="glass tilt-card reveal" style="padding:32px;transition-delay:0.2s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🎯</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Paid Advertising</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">Creating and managing high-converting Facebook Ads and Instagram Ads campaigns for measurable ROI.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag amber" style="font-size:11px;padding:4px 10px;">FB Ads</span>
+          <span class="skill-tag amber" style="font-size:11px;padding:4px 10px;">IG Ads</span>
+        </div>
+      </div>
+      <div class="glass tilt-card reveal" style="padding:32px;transition-delay:0.3s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🔗</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Backlink Building</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">Building high-authority backlinks through manual outreach, profile creation, and strategic link acquisition.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag green" style="font-size:11px;padding:4px 10px;">Outreach</span>
+          <span class="skill-tag green" style="font-size:11px;padding:4px 10px;">Link Building</span>
+        </div>
+      </div>
+      <div class="glass tilt-card reveal" style="padding:32px;transition-delay:0.4s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">✍️</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Content Writing</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">SEO-optimized blog posts, articles and web copy that ranks and converts readers into customers.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag pink" style="font-size:11px;padding:4px 10px;">Blogging</span>
+          <span class="skill-tag pink" style="font-size:11px;padding:4px 10px;">Copywriting</span>
+        </div>
+      </div>
+      <div class="glass tilt-card reveal" style="padding:32px;transition-delay:0.5s;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🎨</div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:10px;">Graphic Design</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">Visually compelling graphics and social media assets using Canva to strengthen brand identity.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">Canva</span>
+          <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">Branding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERT -->
+<section class="py-24 relative z-10" style="background:rgba(10,22,40,0.5);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Education -->
+      <div class="reveal">
+        <p class="section-label">Background</p>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:28px;">Education</h2>
+        <div class="flex flex-col gap-6">
+          <div class="glass" style="padding:24px 28px;">
+            <div class="flex items-start gap-4">
+              <div style="width:48px;height:48px;border-radius:14px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎓</div>
+              <div>
+                <h4 style="font-weight:700;font-size:15px;margin-bottom:4px;">Intermediate (ICS with Physics)</h4>
+                <p style="color:var(--accent);font-size:13px;font-weight:500;margin-bottom:6px;">Superior College Shahkot</p>
+                <div class="flex items-center gap-2">
+                  <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:2px 10px;font-size:11px;color:var(--text-muted);">2022 – 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass" style="padding:24px 28px;">
+            <div class="flex items-start gap-4">
+              <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">📚</div>
+              <div>
+                <h4 style="font-weight:700;font-size:15px;margin-bottom:4px;">Matriculation</h4>
+                <p style="color:#a78bfa;font-size:13px;font-weight:500;margin-bottom:6px;">The Gate of Knowledge High School Shahkot</p>
+                <div class="flex items-center gap-2">
+                  <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:2px 10px;font-size:11px;color:var(--text-muted);">2022</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Certification -->
+      <div class="reveal" style="transition-delay:0.2s;">
+        <p class="section-label">Credentials</p>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:28px;">Certification</h2>
+        <div class="glass glow-blue" style="padding:32px;border-color:rgba(0,212,255,0.2);">
+          <div class="flex items-start gap-4 mb-6">
+            <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,rgba(0,212,255,0.2),rgba(124,58,237,0.2));border:1px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🏆</div>
+            <div>
+              <h4 style="font-weight:700;font-size:1rem;margin-bottom:4px;">Digital Marketing & SEO</h4>
+              <p style="color:var(--accent);font-size:13px;font-weight:500;">Career Institute · February 2025</p>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.8;">
+            Completed professional training covering keyword research, on-page SEO, off-page SEO, social media marketing, and comprehensive digital marketing strategies.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="skill-tag blue" style="font-size:11px;padding:4px 10px;">Keyword Research</span>
+            <span class="skill-tag purple" style="font-size:11px;padding:4px 10px;">On-Page SEO</span>
+            <span class="skill-tag amber" style="font-size:11px;padding:4px 10px;">Off-Page SEO</span>
+            <span class="skill-tag green" style="font-size:11px;padding:4px 10px;">Social Media</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 relative z-10">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 style="font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.1;">
+        Let's Build Something <span class="grad-text">Amazing</span>
+      </h2>
+      <p style="color:var(--text-muted);margin-top:16px;font-size:15px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8;">
+        Ready to grow your online presence? Let's collaborate and make it happen.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-10 reveal">
+      <a href="tel:+923096554308" class="glass text-center" style="padding:28px 20px;text-decoration:none;display:block;">
+        <div style="font-size:2rem;margin-bottom:10px;">📞</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Call / WhatsApp</div>
+        <div style="font-size:14px;font-weight:600;color:var(--accent);">+92 309 6554308</div>
+      </a>
+      <a href="mailto:awaismianawais@gmail.com" class="glass text-center" style="padding:28px 20px;text-decoration:none;display:block;">
+        <div style="font-size:2rem;margin-bottom:10px;">📧</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Email</div>
+        <div style="font-size:14px;font-weight:600;color:var(--accent);">awaismianawais@gmail.com</div>
+      </a>
+      <div class="glass text-center" style="padding:28px 20px;">
+        <div style="font-size:2rem;margin-bottom:10px;">📍</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Location</div>
+        <div style="font-size:14px;font-weight:600;">Shahkot, Punjab, Pakistan</div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="glass reveal glow-purple" style="padding:40px;transition-delay:0.2s;">
+      <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:24px;">Send a Message</h3>
+      <div class="grid md:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label style="font-size:12px;color:var(--text-muted);font-weight:500;display:block;margin-bottom:8px;">Your Name</label>
+          <input type="text" placeholder="John Doe" class="form-input"/>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--text-muted);font-weight:500;display:block;margin-bottom:8px;">Email Address</label>
+          <input type="email" placeholder="john@example.com" class="form-input"/>
+        </div>
+      </div>
+      <div class="mb-5">
+        <label style="font-size:12px;color:var(--text-muted);font-weight:500;display:block;margin-bottom:8px;">Subject</label>
+        <input type="text" placeholder="I need SEO services..." class="form-input"/>
+      </div>
+      <div class="mb-6">
+        <label style="font-size:12px;color:var(--text-muted);font-weight:500;display:block;margin-bottom:8px;">Message</label>
+        <textarea placeholder="Tell me about your project..." class="form-input" style="resize:none;height:130px;"></textarea>
+      </div>
+      <button onclick="handleSubmit(this)" class="btn-primary w-full" style="justify-content:center;border-radius:12px;">
+        <span>🚀</span><span>Send Message</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-8 relative z-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:#fff;">MA</div>
+      <span style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;">Muhammad Awais</span>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);">© 2025 Muhammad Awais. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a href="mailto:awaismianawais@gmail.com" style="color:var(--text-muted);font-size:12px;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color='#94a3b8'">Email</a>
+      <a href="tel:+923096554308" style="color:var(--text-muted);font-size:12px;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color='#94a3b8'">Phone</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ====== Custom Cursor ======
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animateCursor() {
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  cursorRing.style.left=rx+'px'; cursorRing.style.top=ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.glass,.btn-primary,.btn-outline').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursorRing.style.transform='translate(-50%,-50%) scale(1.8)'; cursorRing.style.borderColor='rgba(0,212,255,0.7)'; });
+  el.addEventListener('mouseleave', () => { cursorRing.style.transform='translate(-50%,-50%) scale(1)'; cursorRing.style.borderColor='rgba(0,212,255,0.4)'; });
+});
+
+// ====== BG Canvas Particles ======
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+
+const particles = [];
+for(let i=0;i<80;i++) {
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*1.5+0.3,
+    dx: (Math.random()-0.5)*0.3,
+    dy: (Math.random()-0.5)*0.3,
+    alpha: Math.random()*0.5+0.1,
+    color: ['#00d4ff','#7c3aed','#f59e0b'][Math.floor(Math.random()*3)]
+  });
+}
+
+// Gradient mesh blobs
+const blobs = [
+  { x:0.15, y:0.2, r:350, color:'rgba(0,212,255,0.04)' },
+  { x:0.85, y:0.3, r:400, color:'rgba(124,58,237,0.05)' },
+  { x:0.5, y:0.7, r:300, color:'rgba(245,158,11,0.03)' },
+];
+
+function drawBG() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  blobs.forEach(b => {
+    const g = ctx.createRadialGradient(b.x*canvas.width,b.y*canvas.height,0,b.x*canvas.width,b.y*canvas.height,b.r);
+    g.addColorStop(0,b.color); g.addColorStop(1,'transparent');
+    ctx.fillStyle=g; ctx.beginPath();
+    ctx.arc(b.x*canvas.width,b.y*canvas.height,b.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  particles.forEach(p => {
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width) p.dx*=-1;
+    if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    ctx.globalAlpha=p.alpha;
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawBG);
+}
+drawBG();
+
+// ====== Scroll Reveal ======
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObs.observe(el));
+
+// ====== Progress Bars ======
+const bars = document.querySelectorAll('.progress-fill');
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      setTimeout(() => { e.target.style.width = e.target.dataset.width; }, 300);
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+bars.forEach(b => barObs.observe(b));
+
+// ====== 3D Tilt on Cards ======
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)';
+    card.style.transition = 'transform 0.5s ease';
+  });
+  card.addEventListener('mouseenter', () => { card.style.transition = 'transform 0.1s ease'; });
+});
+
+// ====== Navbar scroll ======
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ====== Mobile menu ======
+document.getElementById('menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+document.querySelectorAll('#mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+});
+
+// ====== Form submit ======
+function handleSubmit(btn) {
+  const span = btn.querySelector('span:last-child');
+  span.textContent = 'Sending...';
+  setTimeout(() => {
+    span.textContent = '✓ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+    setTimeout(() => {
+      span.textContent = 'Send Message';
+      btn.style.background = '';
+    }, 3000);
+  }, 1500);
+}
+
+// ====== Counter animation ======
+function animateCount(el, target, suffix='') {
+  let start=0; const dur=1800;
+  const step = (timestamp) => {
+    if(!step.startTime) step.startTime=timestamp;
+    const progress = Math.min((timestamp-step.startTime)/dur, 1);
+    const ease = 1-Math.pow(1-progress,4);
+    el.textContent = Math.floor(ease*target)+suffix;
+    if(progress<1) requestAnimationFrame(step);
+    else el.textContent=target+suffix;
+  };
+  requestAnimationFrame(step);
+}
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const nums = e.target.querySelectorAll('.stat-num');
+      nums.forEach(n => {
+        const text = n.textContent;
+        const num = parseInt(text); const suf = text.replace(num,'');
+        animateCount(n, num, suf);
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('#hero').forEach(el => statsObs.observe(el));
+</script>
+</body>
+</html>
